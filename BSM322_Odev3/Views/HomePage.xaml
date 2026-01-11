@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BSM322_Odev3.Views.HomePage"
+             Title="Giriş"
+             BackgroundColor="{AppThemeBinding Light=White, Dark=#121212}">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="25" Padding="30" VerticalOptions="Center">
+
+            <Label Text="ÖDEV - 3" 
+                   FontSize="32"
+                   HorizontalOptions="Center"
+                   TextColor="#512BD4"
+                   FontAttributes="Bold"/>
+
+            <Image Source="profil.jpeg"
+                   HeightRequest="200"
+                   HorizontalOptions="Center" />
+
+            <Label Text="Tolga Karateke" 
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
+
+            <Label Text="23010310043" 
+                   FontSize="24"
+                   HorizontalOptions="Center"
+                   TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
+
+            <Label Text="Bartın Üniversitesi Bilgisayar&#x0a;Mühendisliği Bölümü" 
+                   FontSize="18"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center"
+                   TextColor="Gray"
+                   Margin="0,20,0,0"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

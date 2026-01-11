@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BSM322_Odev3.Views.TodoPage"
+             Title="Yapılacaklar"
+             BackgroundColor="{AppThemeBinding Light=#F0F0F0, Dark=#121212}">
+
+    <Grid RowDefinitions="Auto, *">
+        <Grid Grid.Row="0" ColumnDefinitions="*, Auto" Padding="15" 
+              BackgroundColor="{AppThemeBinding Light=White, Dark=#1E1E1E}">
+
+            <Entry x:Name="TaskEntry" 
+                   Placeholder="Yeni bir görev yazın..." 
+                   TextColor="{AppThemeBinding Light=Black, Dark=White}" 
+                   PlaceholderColor="Gray"
+                   BackgroundColor="{AppThemeBinding Light=#F5F5F5, Dark=#333}"/>
+
+            <Button Grid.Column="1" 
+                    Text="EKLE" 
+                    Clicked="OnAddClicked" 
+                    BackgroundColor="#512BD4" 
+                    TextColor="White" 
+                    FontAttributes="Bold"
+                    Margin="10,0,0,0"/>
+        </Grid>
+
+        <CollectionView x:Name="TodoList" Grid.Row="1" Margin="10">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="0,5" Padding="10" CornerRadius="8" HasShadow="True" BorderColor="Transparent"
+                           BackgroundColor="{AppThemeBinding Light=White, Dark=#1E1E1E}">
+                        <Grid ColumnDefinitions="Auto, *, Auto">
+
+                            <CheckBox Grid.Column="0" 
+                                      IsChecked="{Binding IsDone}" 
+                                      CheckedChanged="OnCheckedChanged"
+                                      Color="#512BD4"/>
+
+                            <Label Grid.Column="1" 
+                                   Text="{Binding Text}" 
+                                   VerticalOptions="Center" 
+                                   TextColor="{AppThemeBinding Light=Black, Dark=White}" 
+                                   FontSize="16"
+                                   Margin="10,0,0,0"/>
+
+                            <Button Grid.Column="2" 
+                                    Text="Sil" 
+                                    BackgroundColor="#FFCDD2" 
+                                    TextColor="Red" 
+                                    FontSize="12"
+                                    HeightRequest="35"
+                                    Clicked="OnDeleteClicked" 
+                                    CommandParameter="{Binding .}"/>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

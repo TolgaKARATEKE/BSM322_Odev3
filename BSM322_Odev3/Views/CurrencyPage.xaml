@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BSM322_Odev3.Views.CurrencyPage"
+             Title="Döviz Kurları"
+             BackgroundColor="{AppThemeBinding Light=#F0F0F0, Dark=#121212}">
+
+    <Grid RowDefinitions="Auto, *">
+
+        <HorizontalStackLayout Grid.Row="0" BackgroundColor="#512BD4" Padding="15">
+            <Label Text="TCMB Canlı Kurlar" TextColor="White" FontSize="20" FontAttributes="Bold" VerticalOptions="Center"/>
+            <Button Text="Yenile" 
+                    Clicked="OnRefreshClicked" 
+                    HorizontalOptions="EndAndExpand" 
+                    TextColor="#512BD4" 
+                    BackgroundColor="White"
+                    HeightRequest="40"/>
+        </HorizontalStackLayout>
+
+        <ActivityIndicator x:Name="LoadingIndicator" Grid.Row="1" IsRunning="False" Color="#512BD4" VerticalOptions="Center"/>
+
+        <CollectionView x:Name="RatesList" Grid.Row="1" Margin="10">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="0,5" Padding="15" CornerRadius="10" HasShadow="True" BorderColor="Transparent"
+                           BackgroundColor="{AppThemeBinding Light=White, Dark=#1E1E1E}">
+                        <Grid ColumnDefinitions="*, Auto">
+                            <VerticalStackLayout Grid.Column="0">
+                                <Label Text="{Binding Code}" FontSize="22" FontAttributes="Bold" 
+                                       TextColor="{AppThemeBinding Light=#333, Dark=White}"/>
+                                <Label Text="{Binding Name}" FontSize="14" TextColor="Gray"/>
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Grid.Column="1" HorizontalOptions="End">
+                                <Label Text="{Binding Buying, StringFormat='Alış: {0} ₺'}" TextColor="#00C853" FontAttributes="Bold"/>
+                                <Label Text="{Binding Selling, StringFormat='Satış: {0} ₺'}" TextColor="#FF1744" FontAttributes="Bold"/>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BSM322_Odev3.Views.WeatherPage"
+             Title="Hava Durumu"
+             BackgroundColor="{AppThemeBinding Light=#F0F0F0, Dark=#121212}">
+
+    <Grid RowDefinitions="Auto, *">
+        <Grid Grid.Row="0" ColumnDefinitions="*, Auto" BackgroundColor="#512BD4" Padding="15">
+            <Label Grid.Column="0" Text="Hava Durumu" TextColor="White" FontSize="20" FontAttributes="Bold" VerticalOptions="Center"/>
+
+            <Button Grid.Column="1" 
+                    Text="+" 
+                    FontSize="24"
+                    TextColor="#512BD4"
+                    BackgroundColor="White"
+                    Clicked="OnAddCityClicked"
+                    HeightRequest="40" 
+                    WidthRequest="40"
+                    Padding="0"
+                    CornerRadius="20"/>
+        </Grid>
+
+        <CollectionView x:Name="WeatherList" Grid.Row="1" Margin="10">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="0,10" Padding="10" CornerRadius="10" HasShadow="True" BorderColor="Transparent"
+                           BackgroundColor="{AppThemeBinding Light=White, Dark=#1E1E1E}">
+                        <VerticalStackLayout Spacing="10">
+
+                            <Grid ColumnDefinitions="*, Auto">
+                                <Label Text="{Binding CityName}" FontSize="20" FontAttributes="Bold" 
+                                       TextColor="{AppThemeBinding Light=#333, Dark=White}"/>
+
+                                <Button Text="SİL" 
+                                        TextColor="Red" 
+                                        BackgroundColor="Transparent" 
+                                        FontSize="12"
+                                        Clicked="OnDeleteCityClicked"
+                                        CommandParameter="{Binding CityName}"/>
+                            </Grid>
+
+                            <Image Source="{Binding ImageUrl}" 
+                                   Aspect="AspectFit" 
+                                   HeightRequest="120"
+                                   BackgroundColor="Black"/>
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Label x:Name="EmptyLabel" 
+               Grid.Row="1"
+               Text="Henüz şehir eklemediniz.&#x0a;Sağ üstteki + butonuna basın." 
+               TextColor="Gray" 
+               HorizontalTextAlignment="Center" 
+               VerticalOptions="Center"
+               IsVisible="False"/>
+    </Grid>
+</ContentPage>

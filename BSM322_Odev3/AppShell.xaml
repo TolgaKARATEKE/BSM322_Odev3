@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="BSM322_Odev3.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:BSM322_Odev3"
+    xmlns:views="clr-namespace:BSM322_Odev3.Views"
+    Shell.FlyoutBehavior="Flyout"
+    Title="BSM322_Odev3"
+    BackgroundColor="{AppThemeBinding Light=White, Dark=#121212}"
+    FlyoutBackgroundColor="{AppThemeBinding Light=White, Dark=#1E1E1E}">
+
+    <Shell.FlyoutHeader>
+        <VerticalStackLayout BackgroundColor="#512BD4" Padding="20" HeightRequest="240" VerticalOptions="Center">
+
+            <Image Source="profil.jpeg" 
+                   HeightRequest="100" 
+                   WidthRequest="100" 
+                   Aspect="AspectFill"
+                   HorizontalOptions="Center">
+                <Image.Clip>
+                    <EllipseGeometry Center="50,50" RadiusX="50" RadiusY="50"/>
+                </Image.Clip>
+            </Image>
+
+            <Label Text="Tolga Karateke" 
+                   TextColor="White" 
+                   FontSize="20" 
+                   FontAttributes="Bold" 
+                   HorizontalOptions="Center"
+                   Margin="0,10,0,0"/>
+
+            <Label Text="23010310043" 
+                   TextColor="White" 
+                   Opacity="0.8" 
+                   FontSize="14" 
+                   HorizontalOptions="Center"/>
+        </VerticalStackLayout>
+    </Shell.FlyoutHeader>
+
+    <FlyoutItem Title="Giriş" Icon="profil.jpeg">
+        <ShellContent ContentTemplate="{DataTemplate views:HomePage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Kurlar">
+        <ShellContent ContentTemplate="{DataTemplate views:CurrencyPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Haberler">
+        <ShellContent ContentTemplate="{DataTemplate views:NewsPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Hava Durumu">
+        <ShellContent ContentTemplate="{DataTemplate views:WeatherPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Yapılacaklar">
+        <ShellContent ContentTemplate="{DataTemplate views:TodoPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Ayarlar">
+        <ShellContent ContentTemplate="{DataTemplate views:SettingsPage}" />
+    </FlyoutItem>
+
+    <MenuItem Text="Çıkış Yap" Clicked="OnLogoutClicked"/>
+
+</Shell>

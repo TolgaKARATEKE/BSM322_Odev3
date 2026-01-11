@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BSM322_Odev3.Views.SettingsPage"
+             Title="Ayarlar"
+             BackgroundColor="{AppThemeBinding Light=#F0F0F0, Dark=#121212}">
+    <TableView Intent="Settings" HasUnevenRows="True" BackgroundColor="Transparent">
+        <TableRoot>
+
+            <TableSection Title="Görünüm">
+                <ViewCell>
+                    <Grid Padding="15" ColumnDefinitions="*, Auto">
+                        <Label Grid.Column="0" 
+                               Text="Karanlık Mod (Dark Mode)" 
+                               VerticalOptions="Center" 
+                               TextColor="{AppThemeBinding Light=Black, Dark=White}" 
+                               FontSize="16"/>
+                        <Switch Grid.Column="1" 
+                                x:Name="ThemeSwitch" 
+                                Toggled="OnThemeSwitchToggled"
+                                OnColor="#512BD4"/>
+                    </Grid>
+                </ViewCell>
+            </TableSection>
+
+            <TableSection Title="Uygulama Hakkında">
+                <ViewCell>
+                    <VerticalStackLayout Padding="15" Spacing="5">
+                        <Label Text="Görsel Programlama Ödevi" 
+                               FontAttributes="Bold" 
+                               TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
+
+                        <Label Text="Sürüm: 1.0.0" 
+                               TextColor="Gray" 
+                               FontSize="12"/>
+
+                        <Label Text="Geliştirici: Tolga Karateke" 
+                               TextColor="Gray" 
+                               FontSize="12"/>
+                    </VerticalStackLayout>
+                </ViewCell>
+            </TableSection>
+
+            <TableSection Title="Veri Yönetimi">
+                <ViewCell>
+                    <Grid Padding="15">
+                        <Button Text="Tüm Verileri Temizle" 
+                                BackgroundColor="#FFCDD2" 
+                                TextColor="Red" 
+                                Clicked="OnClearDataClicked"
+                                HorizontalOptions="Start"/>
+                    </Grid>
+                </ViewCell>
+            </TableSection>
+
+        </TableRoot>
+    </TableView>
+</ContentPage>
